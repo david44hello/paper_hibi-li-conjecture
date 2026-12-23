@@ -1,0 +1,273 @@
+version: v0.4
+project:
+  name: >-
+    The Hibi-Li conjecture on face numbers of order and chain polytopes, with a sharp lower bound
+  description: >-
+    A finite poset P with n elements has an order polytope O(P) and a chain polytope C(P). Let f_k
+    be the number of faces of dimension k, and let X be the poset with a, b < c < g, h, where a, b
+    are incomparable and g, h are incomparable. Hibi and Li conjectured in 2016 that f_k(O(P)) <=
+    f_k(C(P)) for 1 <= k <= n - 1, and that equality for one such k makes the two polytopes
+    unimodularly equivalent. The 30 compared theorems state the conjecture with its second part for
+    k >= 2, the counterexample for k = 1, and all numbered results of the source paper. The
+    inequality holds for all k (Theorem 1.2(a), Fourier's theorem). The second part holds for 2 <= k
+    <= n - 1 and is false for k = 1 (Theorem 1.2). Theorem 4.1: if P contains X, then C(P) has at
+    least binom(n - 3, k - 2) more faces of dimension k than O(P) for 2 <= k <= n - 1, and for each
+    n >= 5 one poset attains all these bounds. Corollary 5.3: for 2 <= k <= n - 1 the numbers of
+    faces of dimension k agree if and only if P does not contain X. None of the 30 theorems has a
+    result of another work among its hypotheses. The library also proves the results of a preprint
+    of Fourier and of Hibi and Li that the paper uses.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: ["52B05", "06A07", "52B20"]
+sources:
+- title: "The Hibi–Li (2016) conjecture is fully resolved"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.23704734
+  type: paper
+  location: https://doi.org/10.5281/zenodo.23704734
+  relationship: formalizes
+  note: >-
+    Preprint, also arXiv:2610.40703. The DOI is the concept DOI for all versions. The compared
+    statements follow version 6.10 of November 17, 2026.
+- title: "The Hibi–Li face-number conjecture"
+  authors: ["Ghislain Fourier"]
+  id: arXiv:2609.23629v1
+  type: paper
+  location: https://arxiv.org/abs/2609.23629v1
+  relationship: other
+  note: >-
+    Preprint, September 2026, not refereed. Its Proposition 5.2 is Proposition 3.4 of the source
+    paper, and its Lemma 4.1 is a part of Lemma 3.2. The library proves both. Its Theorem 1.1 is
+    Theorem 1.2(a) of the source paper and is derived here as in the paper.
+- title: "Unimodular equivalence of order and chain polytopes"
+  authors: ["Takayuki Hibi", "Nan Li"]
+  id: 10.7146/math.scand.a-23291
+  type: paper
+  location: https://doi.org/10.7146/math.scand.a-23291
+  relationship: other
+  note: >-
+    Mathematica Scandinavica 118 (2016), 5-12, arXiv:1208.4029v1. Source of the conjecture
+    (Conjecture 2.4) and of the unimodular map that proves one half of Theorem 2.2 of the source
+    paper (proof of Theorem 2.1).
+- title: >-
+    The numbers of edges of the order polytope and the chain polytope of a finite partially ordered
+    set
+  authors: ["Takayuki Hibi", "Nan Li", "Yoshimi Sahara", "Akihiro Shikama"]
+  id: 10.1016/j.disc.2017.01.005
+  type: paper
+  location: https://doi.org/10.1016/j.disc.2017.01.005
+  relationship: other
+  note: >-
+    Discrete Mathematics 340 (2017), 991-994, arXiv:1508.00187v3. Its Theorem 2.1 is proved in the
+    library.
+- title: "Lectures on Polytopes"
+  authors: ["Günter M. Ziegler"]
+  id: 10.1007/978-1-4613-8431-1
+  type: book
+  location: https://doi.org/10.1007/978-1-4613-8431-1
+  relationship: other
+  note: >-
+    Graduate Texts in Mathematics 152, Springer, 1995. Source of the fact on face figures
+    (Proposition 2.4 and Chapter 2), which the library proves.
+- title: "Two poset polytopes"
+  authors: ["Richard P. Stanley"]
+  id: 10.1007/BF02187680
+  type: paper
+  location: https://doi.org/10.1007/BF02187680
+  relationship: background
+  note: "Discrete and Computational Geometry 1 (1986), 9-23. The definitions of the two polytopes and their vertices."
+related_formalizations:
+- id: https://github.com/david44hello/papers_supporting_materials/tree/a936b94/hibi-li-2016-conjecture/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with the paper (tag hibi-li-2016-conjecture-v4.60). There four results
+    of other works are axioms. In this package all four are proved.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: HibiLi
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: AUDIT.md
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    The Hibi-Li conjecture on face numbers of order and chain polytopes, with a sharp lower bound
+  abstract: >-
+    Lean 4 proofs for a paper on the numbers of faces of the order polytope O(P) and the chain
+    polytope C(P) of a finite poset P. They settle a conjecture of Hibi and Li from 2016: C(P) has
+    at least as many faces of each dimension as O(P), and if the numbers agree in one dimension k
+    with 2 <= k <= n - 1, then the polytopes are unimodularly equivalent. For edges the second part
+    is false. If P contains the five-element poset X, then C(P) has at least binom(n - 3, k - 2)
+    more faces of dimension k for 2 <= k <= n - 1, and this bound is attained in all dimensions at
+    once for every n >= 5. The proofs use Mathlib. No result of another work is assumed.
+status:
+  scope: >-
+    The 30 compared theorems state Conjecture 1.1 in the definitions of Hibi and Li, with part (b)
+    for k >= 2 and its counterexample for k = 1, Theorems 1.2, 2.2 and 4.1, Example 2.1,
+    Propositions 3.1, 3.4, 3.7, 5.1 and 5.2, Lemmas 3.2, 3.5, 3.6 and 4.2 to 4.7, the unique cells
+    in Definition 3.3, and Corollary 5.3. The rule for the facets of all O(P) and C(P), which
+    Example 2.1 cites, is not stated. The library proves 148 further theorems, which are not
+    compared, on sentences of the paper and on single steps of its proofs. AUDIT.md lists all 178.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    (1) A face is nonempty; the paper also counts the empty set as a face. Its face polynomials and
+    all statements count nonempty faces. (2) The posets are finite types with a partial order. (3)
+    Theorem 2.2 is a cited result in the paper. Here one half is proved with the map of Hibi and Li,
+    and the other half is derived from Theorem 4.1. (4) The four parts of Lemma 3.5 are stated for a
+    switch with transverse subdivisions. Proposition 3.4 (prop_3_4) gives this for every switch. (5)
+    The hypothesis of Lemma 4.2 is the definition CrossingAt. It says that two linear functionals
+    are independent on the directions of the face, where the paper speaks of two different
+    hyperplanes; the library proves that this is the same (crossingAt_iff_v060). (6) Lemma 4.5
+    writes the product structure as equivalences for the points of the product set. (7) Example 2.1
+    also states all face numbers of O(X) and C(X), which the paper does not print.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HibiLi.Paper
+  statements:
+  - source: "The answer to Conjecture 1.1 (Hibi and Li, 2016, Conjecture 2.4), in their own definitions, for every poset P with d > 1 elements. (a) is true: f_i(O(P)) ≤ f_i(C(P)) for 1 ≤ i ≤ d-1. (b) is true for 2 ≤ i ≤ d-1: if f_i(O(P)) = f_i(C(P)) for one such i, then O(P) and C(P) are unimodularly equivalent. For i = 1 part (b) is false: O(X) and C(X) have the same number of edges and are not unimodularly equivalent."
+    lean: HibiLi.Paper.conj_1_1_resolved
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, for every poset P with n ≥ 2 elements. (a) f_k(O(P)) ≤ f_k(C(P)) for every k. (b) For 2 ≤ k ≤ n-1, f_k(O(P)) = f_k(C(P)) if and only if O(P) and C(P) are unimodularly equivalent. (c) f_1(O(P)) = f_1(C(P)), while O(Q) and C(Q) are not unimodularly equivalent if Q contains X, in particular for Q = X."
+    lean: HibiLi.Paper.thm_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2(a), Fourier's inequality f_k(O(P)) ≤ f_k(C(P)) for every finite poset P and every k."
+    lean: HibiLi.Paper.fourier_thm_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Example 2.1. The face numbers in dimensions 0 to 5 are 8, 24, 34, 24, 8, 1 for O(X) and 8, 24, 35, 26, 9, 1 for C(X). There are no faces of larger dimension. The paper prints only the differences and the numbers of facets."
+    lean: HibiLi.Paper.ex_2_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Example 2.1, the facets. X has 2 minimal and 2 maximal elements, 4 cover relations, 5 elements and 4 maximal chains. O(X) has 2+2+4 = 8 facets and C(X) has 5+4 = 9."
+    lean: HibiLi.Paper.ex_2_1_facet_counts
+    module: RegistryChallenge
+    status: proved
+  - source: "Example 2.1. O(X) and C(X) are not unimodularly equivalent."
+    lean: HibiLi.Paper.sec1_X_not_unimod
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.2 (Hibi and Li). O(P) and C(P) are unimodularly equivalent if and only if P does not contain X. That they are not equivalent if P contains X is derived from Theorem 4.1."
+    lean: HibiLi.Paper.thm_2_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.1. A point x lies in O_I(P) if and only if its part u without the coordinate of q lies in B and L(u) ≤ x_q ≤ U(u). It lies in O_{I∪{q}}(P) if and only if u ∈ B and 0 ≤ x_q ≤ U(u) - L(u)."
+    lean: HibiLi.Paper.prop_3_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.2. F_{O_{I∪{q}}(P)} - F_{O_I(P)} = F_B + F_R - F_S - F_T, and this is the sum of the local terms δ_E over the finitely many nonempty faces E of B."
+    lean: HibiLi.Paper.lemma_3_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition 3.3, the cells in it. For a face E of B and a point u in its relative interior, exactly one cell of S|_E and exactly one cell of T|_E contains u in its relative interior."
+    lean: HibiLi.Paper.def_3_3_unique_cells
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.4 (Fourier, arXiv:2609.23629v1, Proposition 5.2). For every switch the subdivisions S and T are transverse relative to the faces of B."
+    lean: HibiLi.Paper.prop_3_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.5(i), first part, for a transverse switch. Let Y be a cell of S or T with carrier E and dim Y < dim E. Then R(Y) is not empty, and its cells have carrier E."
+    lean: HibiLi.Paper.lemma_3_5_i_cover
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.5(i), second part, for a transverse switch. The sets R(Y) and R(Y') are disjoint for two such cells of the same dimension: two different ones of S, two different ones of T, or one of S and one of T."
+    lean: HibiLi.Paper.lemma_3_5_i_disjoint
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.5(ii), for a transverse switch and every face E of B. Each cell of R|_E of dimension dim E is the intersection of a cell of S|_E and a cell of T|_E of this dimension for exactly one such pair, the two that contain it. The bipartite graph G_E is connected."
+    lean: HibiLi.Paper.lemma_3_5_ii
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.5(iii), for a transverse switch. All coefficients δ_{E,k} are nonnegative."
+    lean: HibiLi.Paper.lemma_3_5_iii
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.6, first part. The top cells of S|_E are the maximal convex subsets of E of dimension dim E on which L is affine. The same holds for T|_E and U."
+    lean: HibiLi.Paper.lemma_3_6
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.6, second part. Every convex subset of E of dimension dim E on which L is affine lies in a top cell of S|_E. The same holds for U and T|_E."
+    lean: HibiLi.Paper.lemma_3_6_cover
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.7. One switch does not lower any face number: f_k(O_I(P)) ≤ f_k(O_{I∪{q}}(P)) for every k."
+    lean: HibiLi.Paper.prop_3_7
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.1, the bound. If a poset P with n elements contains X, then F_{C(P)} - F_{O(P)} ≥ t²(1+t)^(n-3), coefficient by coefficient."
+    lean: HibiLi.Paper.thm_4_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.1 as in the abstract. If a poset P with n elements contains X and 2 ≤ k ≤ n-1, then C(P) has at least binom(n-3, k-2) more faces of dimension k than O(P)."
+    lean: HibiLi.Paper.thm_4_1_binom
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.1, sharpness. For every n ≥ 5 some poset with n elements that contains X attains equality in all dimensions at once."
+    lean: HibiLi.Paper.thm_4_1_sharp
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 4.2. If the crossing hypothesis holds at some point w of a face E of B, then δ_E(t) ≥ t^(e-2)(1+t)² coefficient by coefficient, with e = dim E."
+    lean: HibiLi.Paper.lemma_4_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 4.3. For the element q of Section 4.2: q has at least two upper covers, any two different ones are incomparable, the set I of all elements that are not ≥ q is an order ideal, q is minimal in its complement, and a, b ∈ I with a, b < q."
+    lean: HibiLi.Paper.lemma_4_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 4.4. E₀ is a face of B of dimension 4. It is given by the fixed values of the other coordinates and by α, β ≥ 0, max(α,β) ≤ min(γ,η) and γ, η ≤ 1."
+    lean: HibiLi.Paper.lemma_4_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 4.5. There are open sets V₄ around (1/4,1/4,3/4,3/4) and V_ζ around ζ₀ with the following properties for N₀ = V₄ × V_ζ. (a) For every face E ⊇ E₀ of B, ζ₀ ∈ Q_E, and a point of N₀ lies in E, or in its relative interior, if and only if its part ζ lies in Q_E, or in its relative interior. (b) On B ∩ N₀, L = max(α + λ_a(ζ), β + λ_b(ζ)) and U = min(γ, η)."
+    lean: HibiLi.Paper.lemma_4_5_paper
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 4.6. For every face E ⊇ E₀ of B the hypothesis of Lemma 4.2 holds at some point w of the relative interior of E."
+    lean: HibiLi.Paper.lemma_4_6
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 4.7. A nonempty face E of a polytope B lies in at least binom(dim B - dim E, j) faces of dimension dim E + j, for 0 ≤ j ≤ dim B - dim E."
+    lean: HibiLi.Paper.lemma_4_7
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 5.1. F_{C(X)} - F_{O(X)} = t² + 2t³ + t⁴."
+    lean: HibiLi.Paper.prop_5_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 5.2. For every n = m+5 ≥ 5 the poset P_n has n elements, contains X, and satisfies F_{C(P_n)} - F_{O(P_n)} = t²(1+t)^(n-3)."
+    lean: HibiLi.Paper.prop_5_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 5.3. For a poset P with n elements and 2 ≤ k ≤ n-1 the following are equivalent: f_k(O(P)) = f_k(C(P)), P does not contain X, and O(P) and C(P) are unimodularly equivalent."
+    lean: HibiLi.Paper.cor_5_3
+    module: RegistryChallenge
+    status: proved

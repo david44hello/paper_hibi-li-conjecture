@@ -1,0 +1,42 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "HibiLi",
+  "theorem_names": [
+    "HibiLi.Paper.conj_1_1_resolved",
+    "HibiLi.Paper.thm_1_2",
+    "HibiLi.Paper.fourier_thm_1_1",
+    "HibiLi.Paper.ex_2_1",
+    "HibiLi.Paper.ex_2_1_facet_counts",
+    "HibiLi.Paper.sec1_X_not_unimod",
+    "HibiLi.Paper.thm_2_2",
+    "HibiLi.Paper.prop_3_1",
+    "HibiLi.Paper.lemma_3_2",
+    "HibiLi.Paper.def_3_3_unique_cells",
+    "HibiLi.Paper.prop_3_4",
+    "HibiLi.Paper.lemma_3_5_i_cover",
+    "HibiLi.Paper.lemma_3_5_i_disjoint",
+    "HibiLi.Paper.lemma_3_5_ii",
+    "HibiLi.Paper.lemma_3_5_iii",
+    "HibiLi.Paper.lemma_3_6",
+    "HibiLi.Paper.lemma_3_6_cover",
+    "HibiLi.Paper.prop_3_7",
+    "HibiLi.Paper.thm_4_1",
+    "HibiLi.Paper.thm_4_1_binom",
+    "HibiLi.Paper.thm_4_1_sharp",
+    "HibiLi.Paper.lemma_4_2",
+    "HibiLi.Paper.lemma_4_3",
+    "HibiLi.Paper.lemma_4_4",
+    "HibiLi.Paper.lemma_4_5_paper",
+    "HibiLi.Paper.lemma_4_6",
+    "HibiLi.Paper.lemma_4_7",
+    "HibiLi.Paper.prop_5_1",
+    "HibiLi.Paper.prop_5_2",
+    "HibiLi.Paper.cor_5_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
