@@ -5,7 +5,8 @@
 **Permanent record:** https://mathpreprints.org/KLFDK.PERHA  
 **Preprint (Zenodo, v7):** https://doi.org/10.5281/zenodo.25609238  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.23704734  
-**Hexagon Math:** https://hexagonmath.org/2611.00512
+**Hexagon Math:** https://hexagonmath.org/2611.00512  
+**Expanded version (with further results), v4:** https://hexagonmath.org/2611.00513 · https://mathpreprints.org/JGVPC.ONOUJ · https://doi.org/10.5281/zenodo.25610364
 
 ## Abstract
 
@@ -26,7 +27,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hibi-l
 - `paper/Goel_Hibi_Li_2016_conjecture_fully_resolved_v7.pdf`: the paper (v7, 17 pages).
 - `paper/Goel_Hibi_Li_2016_conjecture_fully_resolved_v7.tex`: its LaTeX source.
 - `paper/fig_before_after.tex`: the figures.
-- `lean/`: the Lean 4 formalization.
+- `paper/expanded/Goel_Hibi_Li_2016_conjecture_fully_resolved_expanded_v4.pdf`: the expanded version (v4, 121 pages), with its LaTeX source `Goel_Hibi_Li_2016_conjecture_fully_resolved_expanded_v4.tex`. Its further results are not formalized in Lean. The programs for its Theorems 9.42 and 9.47 are with version 3.29: https://doi.org/10.5281/zenodo.24487373
+- `lean/`: the Lean 4 formalization of the paper (v7).
 - `SHA256SUMS`: checksums of the files.
 
 ## License
@@ -39,7 +41,7 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hibi-l
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v7`** — [`timestamps/v7/TIMESTAMP_PROOF.md`](timestamps/v7/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v7/SHA256SUMS.txt`](timestamps/v7/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 17:56:29 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-24 17:56 UTC`)
+- **`v7`** — [`timestamps/v7/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_hibi-li-conjecture/blob/main/timestamps/v7/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v7/SHA256SUMS.txt`](https://github.com/david44hello/paper_hibi-li-conjecture/blob/main/timestamps/v7/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 17:56:29 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-24 17:56 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
