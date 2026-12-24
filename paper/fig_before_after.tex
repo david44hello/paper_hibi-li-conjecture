@@ -1,0 +1,56 @@
+\usetikzlibrary{patterns}
+\colorlet{hlKnown}{green!20}
+\colorlet{hlNew}{green!52}
+\colorlet{hlFalse}{red!18}
+\colorlet{hlOpen}{black!9}
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[x=0.53cm,y=0.35cm]
+ \begin{scope}[xshift=0cm]
+  \fill[hlFalse] (4.5,0.5) rectangle (12.5,1.5);
+  \fill[hlKnown] (4.5,1.5) rectangle (12.5,2.5);
+  \fill[hlKnown] (4.5,3)--(12.5,11)--(12.5,12)--(4.5,4)--cycle;
+  \fill[hlOpen] (4.5,2.5)--(12.5,2.5)--(12.5,11)--(4.5,3)--cycle;
+  \fill[pattern=north east lines,pattern color=black!35] (4.5,2.5)--(12.5,2.5)--(12.5,11)--(4.5,3)--cycle;
+  \draw[->,line width=0.6pt] (4.1,0.3)--(13.3,0.3) node[right] {$n$};
+  \draw[->,line width=0.6pt] (4.1,0.3)--(4.1,12.6) node[above] {$k$};
+  \foreach \nn in {5,...,12} \draw (\nn,0.3)--(\nn,0.02) node[below,font=\scriptsize] {$\nn$};
+  \foreach \kk in {1,...,11} \draw (4.1,\kk)--(3.95,\kk) node[left,font=\scriptsize] {$\kk$};
+  \foreach \nn in {5,...,12} {
+    \pgfmathtruncatemacro{\last}{\nn-1}
+    \pgfmathtruncatemacro{\inner}{\nn-2}
+    \node[font=\scriptsize,text=red!75!black,inner sep=0pt] at (\nn,1) {$\times$};
+    \fill (\nn,2) circle (1.5pt);
+    \fill (\nn,\last) circle (1.5pt);
+    \foreach \kk in {3,...,\inner} \filldraw[fill=white,line width=0.4pt] (\nn,\kk) circle (1.5pt);
+  }
+  \node[font=\small\bfseries,anchor=south] at (8.7,13.4) {(a) Previously known};
+  \node[font=\scriptsize,anchor=west] at (12.6,11.3) {known \cite{HL}};
+  \node[font=\scriptsize,anchor=west] at (12.6,6.5) {\textbf{open} \cite{Lee}};
+  \node[font=\scriptsize,anchor=west] at (12.6,2.15) {known \cite{FLM}};
+  \node[font=\scriptsize,anchor=west,text=red!75!black] at (12.6,1.05) {false \cite{HLSS,HL}};
+ \end{scope}
+ \begin{scope}[xshift=8.5cm]
+  \fill[hlFalse] (4.5,0.5) rectangle (12.5,1.5);
+  \fill[hlKnown] (4.5,1.5) rectangle (12.5,2.5);
+  \fill[hlKnown] (4.5,3)--(12.5,11)--(12.5,12)--(4.5,4)--cycle;
+  \fill[hlNew] (4.5,2.5)--(12.5,2.5)--(12.5,11)--(4.5,3)--cycle;
+  \draw[->,line width=0.6pt] (4.1,0.3)--(13.3,0.3) node[right] {$n$};
+  \draw[->,line width=0.6pt] (4.1,0.3)--(4.1,12.6) node[above] {$k$};
+  \foreach \nn in {5,...,12} \draw (\nn,0.3)--(\nn,0.02) node[below,font=\scriptsize] {$\nn$};
+  \foreach \kk in {1,...,11} \draw (4.1,\kk)--(3.95,\kk) node[left,font=\scriptsize] {$\kk$};
+  \foreach \nn in {5,...,12} {
+    \pgfmathtruncatemacro{\last}{\nn-1}
+    \pgfmathtruncatemacro{\inner}{\nn-2}
+    \node[font=\scriptsize,text=red!75!black,inner sep=0pt] at (\nn,1) {$\times$};
+    \fill (\nn,2) circle (1.5pt);
+    \fill (\nn,\last) circle (1.5pt);
+    \foreach \kk in {3,...,\inner} \fill (\nn,\kk) circle (1.5pt);
+  }
+  \node[font=\small\bfseries,anchor=south] at (8.7,13.4) {(b) This paper};
+  \node[font=\scriptsize,anchor=west,align=left] at (12.6,6.5) {\textbf{proved}};
+  \node[font=\scriptsize,anchor=west,text=red!75!black] at (12.6,1.05) {false};
+ \end{scope}
+\end{tikzpicture}
+\caption{For which $n$ and $k$ the equality part of Conjecture~\ref{conj:HL} holds, for posets with $n$ elements and faces of dimension $k$, shown for $5\leq n\leq12$. For $n\leq4$ no poset contains $X$, and it holds. \textbf{(a)}~Before this paper it was known for $k=2$ and for $k=n-1$ (light green), false for $k=1$ (red), and listed as open in between (grey, hollow dots). \textbf{(b)}~Corollary~\ref{cor:equality} proves it for all $k$ with $2\leq k\leq n-1$ (dark green: new), and Fourier \cite{FourierV2} proved this independently. If a poset $P$ with $n\geq5$ elements contains $X$, then at each black dot $\CC(P)$ has at least $\binom{n-3}{k-2}$ more $k$-dimensional faces than $\OO(P)$. Among these posets this is the exact minimum, and for each $n$ one of them attains it for all these $k$ at once (Theorem~\ref{thm:main}).}\label{fig:beforeafter}
+\end{figure}
