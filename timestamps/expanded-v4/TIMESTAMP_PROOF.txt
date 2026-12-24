@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-24 18:55:52 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: b69c1e042d10f87c9b5d417b6c7045a2374411b8f95865b829ffbbbf5a5c94c6
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-24 18:55:46 UTC (signed by DigiCert, serial 0x31441B8A1313099E6A1E84415BD5373B; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-24 18:55 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981467 at 2026-12-24 20:08:08 UTC (block hash 000000000000000000020184f9c7b1f3f2cccbcd7e318f7850e023edaee3ba41; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 b69c1e042d10f87c9b5d417b6c7045a2374411b8f95865b829ffbbbf5a5c94c6) at 2026-12-24 18:55:46 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Hibi_Li_2016_conjecture_fully_resolved_expanded_v4.pdf.tsr certifies Goel_Hibi_Li_2016_conjecture_fully_resolved_expanded_v4.pdf (SHA-256 bd6ef10e3e84dca97563766fb800dc8efdab99e8a6d49af016615c992f421c7d) at 2026-12-24 18:55:46 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 b69c1e042d10f87c9b5d417b6c7045a2374411b8f95865b829ffbbbf5a5c94c6) — Pending Bitcoin confirmation — submitted 2026-12-24 18:55 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Hibi_Li_2016_conjecture_fully_resolved_expanded_v4.pdf.ots certifies Goel_Hibi_Li_2016_conjecture_fully_resolved_expanded_v4.pdf (SHA-256 bd6ef10e3e84dca97563766fb800dc8efdab99e8a6d49af016615c992f421c7d) — Pending Bitcoin confirmation — submitted 2026-12-24 18:55 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 b69c1e042d10f87c9b5d417b6c7045a2374411b8f95865b829ffbbbf5a5c94c6) — Confirmed in Bitcoin block #981467 at 2026-12-24 20:08:08 UTC (block 000000000000000000020184f9c7b1f3f2cccbcd7e318f7850e023edaee3ba41).
+- OpenTimestamps (.ots): Goel_Hibi_Li_2016_conjecture_fully_resolved_expanded_v4.pdf.ots certifies Goel_Hibi_Li_2016_conjecture_fully_resolved_expanded_v4.pdf (SHA-256 bd6ef10e3e84dca97563766fb800dc8efdab99e8a6d49af016615c992f421c7d) — Confirmed in Bitcoin block #981467 at 2026-12-24 20:08:08 UTC (block 000000000000000000020184f9c7b1f3f2cccbcd7e318f7850e023edaee3ba41).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
